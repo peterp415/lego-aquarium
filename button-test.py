@@ -12,6 +12,8 @@ GPIO.setmode(GPIO.BCM)
 
 # Define the GPIO pin the button is connected to
 BUTTON_PIN = 17 
+# Set a semaphore to guard against multiple button presses
+BUTTON_CALLBACK_RUNNING = False
 
 # Set up the button pin as an input with an internal pull-down resistor.
 # When the button is pressed, it connects the pin to 3.3V (HIGH signal).
@@ -19,8 +21,15 @@ GPIO.setup(BUTTON_PIN, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
 
 # Define a callback function to be executed when the event is detected
 def button_callback(channel):
+    global BUTTON_CALLBACK_RUNNING
     print("Button was pushed!")
-    # Add other actions here, e.g., turn on an LED, run another script, etc.
+    if not BUTTON_CALLBACK_RUNNING:
+        BUTTON_CALLBACK_RUNNING = True
+        # Add other actions here, e.g., turn on an LED, run another script, etc.
+        print("Running button code")
+        time.sleep(3)
+        print("Finished button code")
+        BUTTON_CALLBACK_RUNNING = False
 
 # Add event detection to the button pin
 # GPIO.RISING detects the change from LOW to HIGH (button press with a pull-down resistor)
