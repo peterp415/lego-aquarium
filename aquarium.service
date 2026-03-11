@@ -1,0 +1,21 @@
+[Unit]
+Description=Aquarium Service
+After=multi-user.target
+Requires=network.target
+
+[Service]
+# Wait until all other services have completed
+Type=idle
+User=pi
+WorkingDirectory=/home/pi/aquarium
+Environment="WORK_DIR=/home/pi/aquarium"
+Environment="PATH=/home/pi/aquarium/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+# The -u argument to python3 stops it buffering its output
+ExecStart=/home/pi/aquarium/.venv/bin/python3 -u aquarium.py
+Restart=always
+RestartSec=60
+StandardOutput=append:/home/pi/aquarium/logfile.log
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
