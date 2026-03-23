@@ -1,0 +1,6 @@
+# venv dirs
+venv/
+.venv/
+# Other stuff
+__pycache__/
+logfile.log
